@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Reply Assistant</title>
+  <style>
+    body {
+      width: 350px;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      margin: 0;
+      background: #f8fafc;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    
+    .header h1 {
+      margin: 0;
+      font-size: 18px;
+      color: #1d4ed8;
+    }
+    
+    .setting-group {
+      margin-bottom: 20px;
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+    
+    .setting-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #374151;
+    }
+    
+    .setting-group input[type="text"], 
+    .setting-group input[type="password"] {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    
+    .setting-group input[type="text"]:focus, 
+    .setting-group input[type="password"]:focus {
+      outline: none;
+      border-color: #1d4ed8;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
+    }
+    
+    .toggle-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .toggle {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      background: #d1d5db;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    
+    .toggle.active {
+      background: #1d4ed8;
+    }
+    
+    .toggle-slider {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      background: white;
+      border-radius: 10px;
+      transition: transform 0.2s;
+    }
+    
+    .toggle.active .toggle-slider {
+      transform: translateX(20px);
+    }
+    
+    .save-btn {
+      width: 100%;
+      padding: 12px;
+      background: #1d4ed8;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    
+    .save-btn:hover {
+      background: #1e40af;
+    }
+    
+    .save-btn:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+    }
+    
+    .status {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      text-align: center;
+    }
+    
+    .status.success {
+      background: #dcfce7;
+      color: #166534;
+    }
+    
+    .status.error {
+      background: #fef2f2;
+      color: #dc2626;
+    }
+    
+    .help-text {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 5px;
+    }
+    
+    .usage-info {
+      background: #eff6ff;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      border-left: 3px solid #1d4ed8;
+    }
+    
+    .usage-info h3 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      color: #1d4ed8;
+    }
+    
+    .usage-info p {
+      margin: 0;
+      font-size: 12px;
+      color: #1e40af;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🤖 AI Reply Assistant</h1>
+  </div>
+  
+  <div class="usage-info">
+    <h3>How to use:</h3>
+    <p>1. Enter your OpenAI API key below<br>
+    2. Enable the extension<br>
+    3. Visit X.com and look for the "🤖 AI Reply" button in reply areas</p>
+  </div>
+  
+  <div class="setting-group">
+    <label for="apiKey">OpenAI API Key:</label>
+    <input type="password" id="apiKey" placeholder="sk-...">
+    <div class="help-text">Get your API key from <a href="https://platform.openai.com/api-keys" target="_blank">OpenAI</a></div>
+  </div>
+  
+  <div class="setting-group">
+    <label>Enable Extension:</label>
+    <div class="toggle-container">
+      <div class="toggle" id="enableToggle">
+        <div class="toggle-slider"></div>
+      </div>
+      <span id="enableStatus">Disabled</span>
+    </div>
+  </div>
+  
+  <button class="save-btn" id="saveBtn">Save Settings</button>
+  
+  <div id="status" class="status" style="display: none;"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

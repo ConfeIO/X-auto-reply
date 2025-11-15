@@ -1,0 +1,61 @@
+/* Styles for AI Reply Assistant buttons on X.com */
+
+.ai-reply-btn {
+  background: linear-gradient(45deg, #1d4ed8, #3b82f6);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 2px 4px rgba(29, 78, 216, 0.2);
+}
+
+.ai-reply-btn:hover {
+  background: linear-gradient(45deg, #1e40af, #2563eb);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(29, 78, 216, 0.3);
+}
+
+.ai-reply-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(29, 78, 216, 0.2);
+}
+
+.ai-reply-btn:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.ai-reply-btn:disabled:hover {
+  background: #9ca3af;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Ensure the button fits well within X.com's layout */
+[data-testid="toolBar"] .ai-reply-btn {
+  margin-left: 8px;
+}
+
+/* Animation for generating state */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.ai-reply-btn:disabled {
+  animation: pulse 1.5s infinite;
+}
